@@ -18,15 +18,15 @@ describe("search logic with large notes", () => {
 		];
 
 		const searchIndex = buildSearchIndex(notes);
-		expect(searchIndex[0].normalizedContent).toBeNull();
+		expect(searchIndex[0]?.normalizedContent).toBeNull();
 
 		const titleResults = filterIndexedNotes(searchIndex, "architecture");
 		expect(titleResults).toHaveLength(1);
-		expect(searchIndex[0].normalizedContent).toBeNull();
+		expect(searchIndex[0]?.normalizedContent).toBeNull();
 
 		const contentResults = filterIndexedNotes(searchIndex, "needle");
 		expect(contentResults).toHaveLength(1);
-		expect(searchIndex[0].normalizedContent).toContain("needle");
-		expect(contentResults[0].snippet).toBe("needle");
+		expect(searchIndex[0]?.normalizedContent).toContain("needle");
+		expect(contentResults[0]?.snippet).toBe("needle");
 	});
 });

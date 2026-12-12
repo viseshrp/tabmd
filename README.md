@@ -192,8 +192,8 @@ docs/
 
 ### Requirements
 
-- Node.js 18+
-- `pnpm`
+- Node.js 24.15+ (24.x)
+- `pnpm` 10
 
 ### Install
 

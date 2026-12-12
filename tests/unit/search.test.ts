@@ -39,19 +39,19 @@ describe("search logic", () => {
 	it("filters by title (case insensitive)", () => {
 		const results = filterNotes(mockNotes, "hello");
 		expect(results.length).toBe(1);
-		expect(results[0].note.id).toBe("1");
+		expect(results[0]?.note.id).toBe("1");
 	});
 
 	it("filters by content", () => {
 		const results = filterNotes(mockNotes, "milk");
 		expect(results.length).toBe(1);
-		expect(results[0].note.id).toBe("2");
+		expect(results[0]?.note.id).toBe("2");
 	});
 
 	it("matches derived title", () => {
 		const results = filterNotes(mockNotes, "untitled");
 		expect(results.length).toBe(1);
-		expect(results[0].note.id).toBe("3");
+		expect(results[0]?.note.id).toBe("3");
 	});
 
 	it("returns no results when nothing matches", () => {
@@ -61,7 +61,7 @@ describe("search logic", () => {
 
 	it("extracts snippet from content when searching title", () => {
 		const results = filterNotes(mockNotes, "world");
-		expect(results[0].snippet).toBe("This is a test note.");
+		expect(results[0]?.snippet).toBe("This is a test note.");
 	});
 
 	it("reuses the prebuilt search index without changing search results", () => {
@@ -86,6 +86,6 @@ describe("search logic", () => {
 			"blank",
 		);
 
-		expect(results[0].snippet).toBe("First visible line");
+		expect(results[0]?.snippet).toBe("First visible line");
 	});
 });

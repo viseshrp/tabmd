@@ -25,14 +25,14 @@ jobs:
           version: 10
           run_install: false
 
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm quality
 
@@ -49,14 +49,14 @@ jobs:
           version: 10
           run_install: false
 
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm smoke
       - run: pnpm exec playwright install --with-deps chromium
       - run: xvfb-run -a pnpm test:e2e
@@ -82,14 +82,14 @@ jobs:
           version: 10
           run_install: false
 
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
@@ -113,14 +113,14 @@ jobs:
           version: 10
           run_install: false
 
-      - name: Use Node.js 20
+      - name: Use Node.js 24
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - name: Build Zip
         run: pnpm package
       - name: Resolve zip path

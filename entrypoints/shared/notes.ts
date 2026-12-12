@@ -113,8 +113,8 @@ function insertRecentNote(
 ): void {
 	let insertAt = recentNotes.length;
 
-	for (let index = 0; index < recentNotes.length; index += 1) {
-		if (nextNote.modifiedAt > recentNotes[index].modifiedAt) {
+	for (const [index, note] of recentNotes.entries()) {
+		if (nextNote.modifiedAt > note.modifiedAt) {
 			insertAt = index;
 			break;
 		}

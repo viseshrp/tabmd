@@ -1,7 +1,7 @@
 import { defineConfig } from "wxt";
+import { version } from "./package.json";
 
-const manifestVersion =
-	process.env.RELEASE_VERSION ?? process.env.npm_package_version ?? "1.0.0";
+const manifestVersion = process.env.RELEASE_VERSION ?? version;
 const oauthClientId =
 	"316914322209-l8uh5oeed3haj3khhtvs93tqvn9qmrj7.apps.googleusercontent.com";
 const extensionKey =
